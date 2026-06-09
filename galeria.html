@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TETRA-PET | Comunidad que Avanza</title>
+
+<!-- FUENTE -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+
+/* ================= GENERAL ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f4f7f5;
+    overflow-x:hidden;
+    color:#2d3436;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 8%;
+
+    background:white;
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    box-shadow:0 4px 20px rgba(0,0,0,.06);
+}
+
+.nav-logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    text-decoration:none;
+}
+
+.nav-logo-mark{
+    width:60px;
+    height:60px;
+
+    border-radius:18px;
+
+    background:linear-gradient(
+        135deg,
+        #2d6a4f,
+        #52b788
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.nav-logo-text{
+    font-size:1.4rem;
+    font-weight:800;
+    color:#1b4332;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#2d6a4f;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#081c15;
+}
+
+.btn-nav{
+    border:none;
+    padding:12px 25px;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+        135deg,
+        #1b4332,
+        #2d6a4f
+    );
+
+    color:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.4s;
+}
+
+.btn-nav:hover{
+    transform:translateY(-4px);
+}
+
+/* ================= GALERÍA ================= */
+
+.galeria{
+    padding:100px 8%;
+}
+
+.sec-titulo{
+    text-align:center;
+    font-size:3.5rem;
+    font-weight:800;
+    color:#1b4332;
+    margin-bottom:70px;
+}
+
+.sec-titulo span{
+    color:#52b788;
+}
+
+.valores-grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:35px;
+}
+
+.valor-card{
+    background:white;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.08);
+
+    transition:.5s ease;
+}
+
+.valor-card:hover{
+    transform:translateY(-10px);
+}
+
+.valor-card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.valor-card:hover img{
+    transform:scale(1.05);
+}
+
+.info{
+    padding:25px;
+}
+
+.info h3{
+    color:#2d6a4f;
+    font-size:1.4rem;
+    margin-bottom:10px;
+}
+
+.info p{
+    color:#5c6770;
+    line-height:1.7;
+}
+
+/* ================= UBICACIÓN ================= */
+
+.ubicacion-principal{
+    width:100%;
+    padding:120px 8%;
+
+    background:linear-gradient(
+        135deg,
+        #d8f3dc,
+        #b7e4c7,
+        #95d5b2
+    );
+}
+
+.ubicacion-contenedor{
+    max-width:1350px;
+
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    gap:70px;
+
+    background:rgba(255,255,255,.2);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:40px;
+
+    padding:60px;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,.1);
+}
+
+/* TEXTO */
+
+.ubicacion-texto{
+    flex:1;
+}
+
+.mini-titulo{
+    display:inline-block;
+
+    padding:10px 22px;
+
+    background:rgba(255,255,255,.4);
+
+    border-radius:50px;
+
+    color:#1b4332;
+
+    font-weight:700;
+
+    margin-bottom:25px;
+}
+
+.ubicacion-texto h2{
+    font-size:4rem;
+    color:#081c15;
+    margin-bottom:25px;
+}
+
+.ubicacion-texto h2 span{
+    color:#2d6a4f;
+}
+
+.ubicacion-texto p{
+    line-height:2;
+    color:#344e41;
+    margin-bottom:20px;
+}
+
+/* TARJETA */
+
+.direccion-card{
+    display:flex;
+    align-items:center;
+    gap:20px;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:25px;
+
+    margin:35px 0;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+}
+
+.icono{
+    width:70px;
+    height:70px;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+        135deg,
+        #1b4332,
+        #40916c
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+    font-size:1.6rem;
+}
+
+/* BOTÓN */
+
+.btn-mapa{
+    position:relative;
+
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+
+    padding:18px 36px;
+
+    border-radius:60px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-weight:700;
+
+    background:linear-gradient(
+        135deg,
+        #1b4332,
+        #2d6a4f,
+        #52b788
+    );
+
+    background-size:300% 300%;
+
+    animation:gradientMove 6s ease infinite;
+
+    overflow:hidden;
+
+    transition:.5s;
+}
+
+.btn-mapa:hover{
+    transform:translateY(-6px);
+}
+
+@keyframes gradientMove{
+
+0%{
+    background-position:0% 50%;
+}
+
+50%{
+    background-position:100% 50%;
+}
+
+100%{
+    background-position:0% 50%;
+}
+
+}
+
+/* ================= IMAGEN CREATIVA ================= */
+
+.ubicacion-imagen{
+    flex:1;
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.circulo-deco{
+    position:absolute;
+
+    width:420px;
+    height:420px;
+
+    background:linear-gradient(
+        135deg,
+        #52b788,
+        #74c69d
+    );
+
+    border-radius:50%;
+
+    opacity:.25;
+
+    animation:flotar 6s ease infinite;
+}
+
+@keyframes flotar{
+
+0%{
+    transform:translateY(0px);
+}
+
+50%{
+    transform:translateY(-20px);
+}
+
+100%{
+    transform:translateY(0px);
+}
+
+}
+
+.imagen-card{
+    position:relative;
+
+    width:100%;
+    max-width:520px;
+
+    border-radius:35px;
+
+    overflow:hidden;
+
+    padding:18px;
+
+    background:rgba(255,255,255,.2);
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:
+    0 20px 45px rgba(0,0,0,.15);
+
+    z-index:2;
+}
+
+.imagen-card img{
+    width:100%;
+    height:560px;
+
+    object-fit:cover;
+
+    border-radius:25px;
+
+    transition:.5s;
+}
+
+.imagen-card:hover img{
+    transform:scale(1.05);
+}
+
+.etiqueta-eco{
+    position:absolute;
+
+    bottom:35px;
+    left:35px;
+
+    background:white;
+
+    padding:14px 24px;
+
+    border-radius:50px;
+
+    font-weight:700;
+
+    color:#1b4332;
+}
+
+.card-flotante{
+    position:absolute;
+
+    bottom:40px;
+    right:-10px;
+
+    background:linear-gradient(
+        135deg,
+        #1b4332,
+        #2d6a4f
+    );
+
+    color:white;
+
+    padding:18px 24px;
+
+    border-radius:20px;
+
+    font-weight:700;
+
+    z-index:5;
+}
+
+/* ================= COLLAGE ================= */
+
+.zona-visual{
+    width:100%;
+    padding:120px 8%;
+    background:white;
+}
+
+.titulo-visual{
+    text-align:center;
+    font-size:3.2rem;
+    color:#1b4332;
+    margin-bottom:20px;
+}
+
+.texto-visual{
+    text-align:center;
+    margin-bottom:70px;
+    color:#52796f;
+}
+
+.collage-grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    grid-auto-rows:260px;
+
+    gap:25px;
+}
+
+.collage-item{
+    overflow:hidden;
+
+    border-radius:30px;
+
+    transition:.5s;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.1);
+}
+
+.collage-item:hover{
+    transform:translateY(-10px);
+}
+
+.collage-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+    transition:.6s;
+}
+
+.collage-item:hover img{
+    transform:scale(1.08);
+}
+
+.grande{
+    grid-row:span 2;
+}
+
+.ancho{
+    grid-column:span 2;
+}
+
+/* ================= VIDEO ================= */
+
+.video-section{
+    width:100%;
+    padding:120px 8%;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.65),
+        rgba(0,0,0,.65)
+    ),
+    url('PET.jpeg');
+
+    background-size:cover;
+    background-position:center;
+
+    text-align:center;
+}
+
+.video-contenido h2{
+    color:white;
+    font-size:3.2rem;
+    margin-bottom:20px;
+}
+
+.video-contenido p{
+    color:#d8f3dc;
+    margin-bottom:50px;
+}
+
+.video-contenido video{
+    width:100%;
+    max-width:900px;
+
+    border-radius:35px;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.4);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#1b4332;
+    color:white;
+
+    text-align:center;
+
+    padding:40px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+
+.ubicacion-contenedor{
+    flex-direction:column;
+}
+
+.ubicacion-texto{
+    text-align:center;
+}
+
+.collage-grid{
+    grid-template-columns:1fr;
+}
+
+.grande,
+.ancho{
+    grid-column:auto;
+    grid-row:auto;
+}
+
+}
+
+@media(max-width:768px){
+
+.navbar{
+    flex-direction:column;
+    gap:20px;
+}
+
+.nav-links{
+    flex-direction:column;
+    text-align:center;
+}
+
+.sec-titulo,
+.titulo-visual,
+.video-contenido h2,
+.ubicacion-texto h2{
+    font-size:2.2rem;
+}
+
+.imagen-card img{
+    height:340px;
+}
+
+}
+/* ================= DARK MODE BOTÓN ================= */
+
+.dark-btn{
+    width:55px;
+    height:55px;
+
+    border:none;
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        #1b4332,
+        #2d6a4f
+    );
+
+    color:white;
+
+    font-size:1.3rem;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.15);
+}
+
+.dark-btn:hover{
+    transform:rotate(180deg) scale(1.1);
+}
+
+/* ================= MODO OSCURO ================= */
+
+body.dark-mode{
+    background:#081c15;
+    color:white;
+}
+
+/* NAVBAR */
+
+body.dark-mode .navbar{
+    background:#0b1d18;
+}
+
+body.dark-mode .nav-links a{
+    color:#d8f3dc;
+}
+
+body.dark-mode .nav-logo-text{
+    color:#95d5b2;
+}
+
+/* TARJETAS */
+
+body.dark-mode .valor-card,
+body.dark-mode .direccion-card,
+body.dark-mode .imagen-card{
+    background:#1b4332;
+    color:white;
+}
+
+body.dark-mode .info p,
+body.dark-mode .ubicacion-texto p{
+    color:#d8f3dc;
+}
+
+/* TITULOS */
+
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4{
+    color:#d8f3dc;
+}
+
+/* UBICACIÓN */
+
+body.dark-mode .ubicacion-principal{
+    background:linear-gradient(
+        135deg,
+        #081c15,
+        #1b4332,
+        #2d6a4f
+    );
+}
+
+/* COLLAGE */
+
+body.dark-mode .zona-visual{
+    background:#0b1d18;
+}
+
+/* FOOTER */
+
+body.dark-mode footer{
+    background:#000;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+<a href="#" class="nav-logo">
+
+<div class="nav-logo-mark">
+
+<svg width="25" height="25" viewBox="0 0 160 160">
+<polygon points="80,16 144,136 16,136" fill="white"/>
+<text x="80" y="104"
+font-size="28"
+font-weight="900"
+fill="#2d6a4f"
+text-anchor="middle">TP</text>
+
+</svg>
+
+</div>
+
+<div>
+
+<div class="nav-logo-text">
+TETRA-PET
+</div>
+
+<div style="font-size:.75rem;color:#52796f;">
+Comunidad que Avanza
+</div>
+
+</div>
+
+</a>
+
+<ul class="nav-links">
+    <li><a href="file:///D:/tetra-pet/melchorra.html">Inicio</a></li>
+    <li><a href="file:///D:/tetra-pet/hoja.html">¿Que es?</a></li>
+    <li><a href="file:///D:/tetra-pet/galeria.html">Galería</a></li>
+    <li><a href="file:///D:/tetra-pet/contacto.html">Contacto</a></li>
+  </ul>
+
+
+</button>
+<button class=""
+onclick="">
+
+</button>
+
+</div>
+
+</nav>
+
+<!-- ================= GALERÍA ================= -->
+
+<section class="galeria">
+
+<h2 class="sec-titulo">
+<span>GALERÍA</span> TETRA-PET
+</h2>
+
+<div class="valores-grid">
+
+<div class="valor-card">
+<img src="PASTICO.jpg">
+<div class="info">
+<h3>Reciclaje PET</h3>
+<p>Reduciendo residuos para cuidar el planeta.</p>
+</div>
+</div>
+
+<div class="valor-card">
+<img src="PET.jpeg">
+<div class="info">
+<h3>Tetra Pak</h3>
+<p>Transformando materiales en nuevas oportunidades.</p>
+</div>
+</div>
+
+<div class="valor-card">
+<img src="11.jpg">
+<div class="info">
+<h3>Comunidad Verde</h3>
+<p>Personas comprometidas con el medio ambiente.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= UBICACIÓN ================= -->
+
+<section class="ubicacion-principal">
+
+<div class="ubicacion-contenedor">
+
+<!-- TEXTO -->
+
+<div class="ubicacion-texto">
+
+<span class="mini-titulo">
+🌿 Comunidad Sustentable
+</span>
+
+<h2>
+Nuestra <span>Ubicación</span>
+</h2>
+
+<p>
+En TETRA-PET trabajamos desde San Miguel Chicahua, Oaxaca,
+promoviendo el reciclaje de PET y Tetra Pak.
+</p>
+
+<p>
+Nuestro objetivo es crear conciencia ambiental y construir
+un entorno más limpio y sostenible.
+</p>
+
+<div class="direccion-card">
+
+<div class="icono">
+📍
+</div>
+
+<div>
+
+<h4>Dirección</h4>
+
+<p>
+San Miguel Chicahua, Oaxaca, México
+</p>
+
+</div>
+
+</div>
+
+<a href="https://maps.app.goo.gl/LSV3wSCPAyjEG9Qb6"
+target="_blank"
+class="btn-mapa">
+
+🌎 Explorar Ubicación
+
+</a>
+
+</div>
+
+<!-- IMAGEN -->
+
+<div class="ubicacion-imagen">
+
+<div class="circulo-deco"></div>
+
+<div class="imagen-card">
+
+<img src="4-1108692483-1.jpeg">
+
+<div class="etiqueta-eco">
+♻️ Zona de Reciclaje
+</div>
+
+</div>
+
+<div class="card-flotante">
+🌿 Comunidad Verde
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= COLLAGE ================= -->
+
+<section class="zona-visual">
+
+<h2 class="titulo-visual">
+🌎 Vive la Experiencia TETRA-PET
+</h2>
+
+<p class="texto-visual">
+Unidos por un planeta más limpio y sostenible.
+</p>
+
+<div class="collage-grid">
+
+<div class="collage-item grande">
+<img src="yo.jpeg">
+</div>
+
+<div class="collage-item">
+<img src="12.jpeg">
+</div>
+
+<div class="collage-item">
+<img src="PET.jpeg">
+</div>
+
+<div class="collage-item ancho">
+<img src="WhatsApp Image 2026-05-26 at 8.28.03 PM.jpeg">
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= VIDEO ================= -->
+
+<section class="video-section">
+
+<div class="video-contenido">
+
+<h2>
+🎥 Nuestro Compromiso Verde
+</h2>
+
+<p>
+Cada botella reciclada representa un paso hacia un futuro mejor.
+</p>
+
+<video  muted loop controls>
+
+<source src="WhatsApp Video 2026-05-31 at 10.07.39 PM.mp4" type="video/mp4">
+
+</video>
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+♻️ TETRA-PET | Comunidad que Avanza
+
+</footer>
+
+</body>
+</html>

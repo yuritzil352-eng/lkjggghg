@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TETRA-PET — Comunidad que Avanza</title>
+
+<!-- FUENTES -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ========================= RESET ========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#f7fbff;
+  color:#1e293b;
+  overflow-x:hidden;
+  transition:.4s;
+}
+
+/* ========================= SCROLL ========================= */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(#7c3aed,#06b6d4);
+  border-radius:20px;
+}
+
+/* ========================= TOP BAR ========================= */
+
+.top-bar{
+  background:linear-gradient(135deg,#5b21b6,#2563eb);
+  color:white;
+  padding:12px 20px;
+  text-align:center;
+  font-size:.9rem;
+  font-weight:500;
+  position:relative;
+}
+
+.top-bar strong{
+  color:#facc15;
+}
+
+.top-close{
+  position:absolute;
+  right:16px;
+  top:8px;
+  border:none;
+  background:none;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+/* ========================= NAVBAR ========================= */
+
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:1000;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:18px 40px;
+
+  background:rgba(255,255,255,.75);
+  backdrop-filter:blur(14px);
+
+  border-bottom:1px solid rgba(255,255,255,.2);
+
+  box-shadow:0 4px 20px rgba(0,0,0,.05);
+}
+
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+}
+
+.nav-logo-mark{
+  width:50px;
+  height:50px;
+
+  border-radius:16px;
+
+  background:
+  linear-gradient(
+  135deg,
+  #7c3aed,
+  #06b6d4
+  );
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  box-shadow:0 6px 18px rgba(124,58,237,.3);
+}
+
+.nav-logo-text{
+  font-family:'Unbounded',sans-serif;
+  font-size:1rem;
+  font-weight:800;
+  color:#312e81;
+}
+
+.nav-mini{
+  color:#64748b;
+  font-size:.72rem;
+}
+
+.nav-links{
+  display:flex;
+  gap:10px;
+  list-style:none;
+}
+
+.nav-links a{
+  text-decoration:none;
+
+  color:#334155;
+
+  padding:10px 18px;
+
+  border-radius:50px;
+
+  font-size:.9rem;
+  font-weight:600;
+
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  background:#e0f2fe;
+  color:#0284c7;
+}
+
+/* ========================= BOTONES ========================= */
+
+.btn-nav{
+  padding:12px 22px;
+
+  border:none;
+  border-radius:50px;
+
+  background:
+  linear-gradient(
+  135deg,
+  #7c3aed,
+  #06b6d4
+  );
+
+  color:white;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  box-shadow:0 6px 18px rgba(124,58,237,.25);
+
+  transition:.3s;
+}
+
+.btn-nav:hover{
+  transform:translateY(-3px) scale(1.03);
+}
+
+/* ========================= HERO ========================= */
+
+.hero{
+  min-height:92vh;
+
+  background:
+  linear-gradient(
+  135deg,
+  #1e1b4b 0%,
+  #312e81 30%,
+  #2563eb 65%,
+  #06b6d4 100%
+  );
+
+  color:white;
+
+  display:flex;
+  align-items:center;
+
+  padding:90px 40px;
+
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:"";
+
+  position:absolute;
+  width:500px;
+  height:500px;
+
+  background:rgba(255,255,255,.06);
+
+  border-radius:50%;
+
+  top:-120px;
+  right:-120px;
+}
+
+.hero-inner{
+  max-width:1200px;
+  margin:auto;
+  width:100%;
+
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:60px;
+  align-items:center;
+}
+
+.hero-titulo{
+  font-family:'Unbounded',sans-serif;
+
+  font-size:clamp(2.5rem,5vw,4.5rem);
+
+  line-height:1.1;
+
+  margin-bottom:20px;
+}
+
+.hero-titulo span{
+  display:block;
+  color:#facc15;
+}
+
+.hero-desc{
+  max-width:550px;
+
+  line-height:1.9;
+
+  opacity:.9;
+
+  margin-bottom:35px;
+
+  font-size:1rem;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:45px;
+}
+
+.hero-card{
+  background:rgba(255,255,255,.1);
+
+  border:1px solid rgba(255,255,255,.15);
+
+  backdrop-filter:blur(10px);
+
+  padding:40px;
+
+  border-radius:30px;
+
+  text-align:center;
+}
+
+.hero-icon{
+  font-size:6rem;
+  animation:float 5s infinite ease-in-out;
+}
+
+.hero-card h3{
+  font-family:'Unbounded',sans-serif;
+  margin-top:18px;
+  font-size:1.4rem;
+}
+
+.hero-card p{
+  opacity:.7;
+  margin-top:8px;
+}
+
+/* ========================= ESTADISTICAS ========================= */
+
+.stats{
+  display:flex;
+  gap:35px;
+  flex-wrap:wrap;
+}
+
+.stats div span{
+  display:block;
+
+  font-family:'Unbounded',sans-serif;
+
+  font-size:1.8rem;
+
+  color:#a7f3d0;
+}
+
+.stats div small{
+  text-transform:uppercase;
+  letter-spacing:1px;
+  opacity:.7;
+}
+
+/* ========================= SECCION ========================= */
+
+.sec-contacto{
+  padding:100px 40px;
+
+  background:
+  linear-gradient(
+  180deg,
+  #eef2ff,
+  #f8fafc
+  );
+}
+
+.sec-titulo{
+  text-align:center;
+
+  font-family:'Unbounded',sans-serif;
+
+  font-size:2.3rem;
+
+  color:#312e81;
+
+  margin-bottom:12px;
+}
+
+.sec-sub{
+  text-align:center;
+  color:#64748b;
+  margin-bottom:55px;
+}
+
+/* ========================= FORM ========================= */
+
+.contacto-form{
+  max-width:750px;
+
+  margin:auto;
+
+  background:rgba(255,255,255,.8);
+
+  backdrop-filter:blur(18px);
+
+  border-radius:30px;
+
+  padding:40px;
+
+  border:1px solid rgba(255,255,255,.3);
+
+  box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+.form-group{
+  margin-bottom:24px;
+}
+
+.nombre-apellido{
+  display:flex;
+  gap:16px;
+}
+
+.nombre-apellido div{
+  flex:1;
+}
+
+.form-group label{
+  display:block;
+  margin-bottom:8px;
+
+  font-weight:600;
+
+  color:#4338ca;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+
+  width:100%;
+
+  padding:15px 18px;
+
+  border-radius:16px;
+
+  border:1px solid #cbd5e1;
+
+  background:#f8fafc;
+
+  font-size:.95rem;
+
+  outline:none;
+
+  transition:.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+
+  border-color:#7c3aed;
+
+  box-shadow:0 0 0 5px rgba(124,58,237,.15);
+}
+
+.btn-enviar{
+  width:100%;
+
+  padding:16px;
+
+  border:none;
+
+  border-radius:50px;
+
+  background:
+  linear-gradient(
+  135deg,
+  #7c3aed,
+  #06b6d4
+  );
+
+  color:white;
+
+  font-size:1rem;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  box-shadow:0 10px 25px rgba(124,58,237,.25);
+
+  transition:.3s;
+}
+
+.btn-enviar:hover{
+  transform:translateY(-4px);
+}
+
+/* ========================= MODO OSCURO ========================= */
+
+body.dark{
+  background:#020617;
+  color:#e2e8f0;
+}
+
+body.dark .navbar{
+  background:rgba(15,23,42,.9);
+}
+
+body.dark .nav-links a{
+  color:#dbeafe;
+}
+
+body.dark .nav-links a:hover{
+  background:#1e293b;
+  color:#67e8f9;
+}
+
+body.dark .sec-contacto{
+  background:#0f172a;
+}
+
+body.dark .contacto-form,
+body.dark #blog-notas{
+  background:#111827;
+  color:white;
+  border:1px solid #334155;
+}
+
+body.dark input,
+body.dark textarea,
+body.dark select{
+  background:#1e293b;
+  color:white;
+  border:1px solid #475569;
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder{
+  color:#94a3b8;
+}
+
+body.dark .sec-titulo{
+  color:white;
+}
+
+body.dark .footer{
+  background:#020617;
+}
+
+/* ========================= ANIMACIONES ========================= */
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-14px);
+  }
+}
+
+/* ========================= RESPONSIVE ========================= */
+
+@media(max-width:900px){
+
+  .hero-inner{
+    grid-template-columns:1fr;
+  }
+
+  .navbar{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+  }
+
+  .nombre-apellido{
+    flex-direction:column;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ========================= TOP BAR ========================= -->
+
+<div class="top-bar" id="topBar">
+
+♻️ <strong>¡Jornada de limpieza!</strong>
+Centro de Chicahua — 7:00 AM a 12:00 PM
+
+<button class="top-close"
+onclick="document.getElementById('topBar').style.display='none'">
+✕
+</button>
+
+</div>
+
+<!-- ========================= NAVBAR ========================= -->
+
+<nav class="navbar">
+
+<a href="#" class="nav-logo">
+
+<div class="nav-logo-mark">
+
+<svg width="24" height="24" viewBox="0 0 160 160">
+<polygon points="80,16 144,136 16,136" fill="white"/>
+<text x="80" y="100"
+font-size="30"
+font-weight="900"
+fill="#4f46e5"
+text-anchor="middle"
+font-family="sans-serif">
+TP
+</text>
+</svg>
+
+</div>
+
+<div>
+<div class="nav-logo-text">TETRA-PET</div>
+<div class="nav-mini">
+Comunidad que Avanza
+</div>
+</div>
+
+</a>
+<ul class="nav-links">
+    <li><a href="file:///D:/tetra-pet/melchorra.html">Inicio</a></li>
+    <li><a href="file:///D:/tetra-pet/hoja.html">¿Que es?</a></li>
+    <li><a href="file:///D:/tetra-pet/galeria.html">Galería</a></li>
+    <li><a href="file:///D:/tetra-pet/contacto.html">Contacto</a></li>
+  </ul>
+
+</ul>
+
+<div style="display:flex;gap:10px;">
+
+<button class="btn-nav">
+♻️ Participar
+</button>
+
+<button class="btn-nav"
+onclick="toggleDark()">
+🌙
+</button>
+
+</div>
+
+</nav>
+
+<!-- ========================= HERO ========================= -->
+
+<section class="hero" id="inicio">
+
+<div class="hero-inner">
+
+<div>
+
+<h1 class="hero-titulo">
+<span>TETRA-PET</span>
+Comunidad que Avanza
+</h1>
+
+<p class="hero-desc">
+
+Somos un movimiento comunitario comprometido con
+la recolección responsable de envases PET y
+Tetra Pak para ayudar al planeta y construir
+un futuro más limpio.
+
+</p>
+
+<div class="hero-buttons">
+
+
+</div>
+
+<div class="stats">
+
+<div>
+<span>+550kg</span>
+<small>Reciclados</small>
+</div>
+
+<div>
+<span>1,100</span>
+<small>Familias</small>
+</div>
+
+<div>
+<span>5</span>
+<small>Puntos activos</small>
+</div>
+
+</div>
+
+</div>
+
+<div class="hero-card">
+
+<div class="hero-icon">
+♻️
+</div>
+
+<h3>TETRA-PET</h3>
+
+<p>
+Reciclar hoy es cuidar el mañana.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= JAVASCRIPT ========================= -->
+
+<script>
+
+/* ======== MODO OSCURO ======== */
+
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+
+/* ======== SISTEMA DE NOTAS ======== */
+
+window.addEventListener("DOMContentLoaded",()=>{
+  mostrarNotas();
+});
+
+function guardarNota(){
+
+  const titulo =
+  document.getElementById("nota-titulo").value.trim();
+
+  const texto =
+  document.getElementById("nota-texto").value.trim();
+
+  const categoria =
+  document.getElementById("nota-categoria").value;
+
+  if(!titulo || !texto){
+
+    alert("Completa todos los campos");
+
+    return;
+  }
+
+  const notas = JSON.parse(
+    localStorage.getItem("tetrapetNotas") || "[]"
+  );
+
+  notas.unshift({
+
+    titulo,
+    texto,
+    categoria,
+    fecha:new Date().toLocaleDateString("es-MX")
+
+  });
+
+  localStorage.setItem(
+    "tetrapetNotas",
+    JSON.stringify(notas)
+  );
+
+  document.getElementById("nota-titulo").value="";
+  document.getElementById("nota-texto").value="";
+
+  mostrarNotas();
+}
+
+function mostrarNotas(){
+
+  const notas = JSON.parse(
+    localStorage.getItem("tetrapetNotas") || "[]"
+  );
+
+  const lista =
+  document.getElementById("lista-notas");
+
+  lista.innerHTML = notas.map((n,i)=>{
+
+    let color = "#fef3c7";
+
+    if(n.categoria === "Reporte"){
+      color = "#dbeafe";
+    }
+
+    if(n.categoria === "Propuesta"){
+      color = "#dcfce7";
+    }
+
+    return `
+
+    <div style="
+      background:white;
+      padding:22px;
+      border-radius:22px;
+      border:1px solid #e2e8f0;
+      box-shadow:0 5px 20px rgba(0,0,0,.04);
+    ">
+
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:12px;
+      ">
+
+      <span style="
+        background:${color};
+        padding:6px 14px;
+        border-radius:50px;
+        font-size:.75rem;
+        font-weight:700;
+      ">
+
+      ${n.categoria}
+
+      </span>
+
+      <small style="color:#94a3b8;">
+      ${n.fecha}
+      </small>
+
+      </div>
+
+      <strong style="
+        display:block;
+        color:#312e81;
+        margin-bottom:10px;
+        font-size:1rem;
+      ">
+      ${n.titulo}
+      </strong>
+
+      <p style="
+        color:#475569;
+        line-height:1.7;
+        font-size:.92rem;
+      ">
+
+      ${n.texto}
+
+      </p>
+
+      <button
+      onclick="borrarNota(${i})"
+
+      style="
+        margin-top:16px;
+        border:none;
+        background:#fee2e2;
+        color:#dc2626;
+        padding:10px 16px;
+        border-radius:50px;
+        cursor:pointer;
+        font-size:.8rem;
+        font-weight:600;
+      ">
+
+      🗑 Eliminar
+
+      </button>
+
+    </div>
+
+    `;
+
+  }).join("");
+
+}
+
+function borrarNota(index){
+
+  const notas = JSON.parse(
+    localStorage.getItem("tetrapetNotas") || "[]"
+  );
+
+  notas.splice(index,1);
+
+  localStorage.setItem(
+    "tetrapetNotas",
+    JSON.stringify(notas)
+  );
+
+  mostrarNotas();
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TETRA-PET — Comunidad que Avanza</title>
+  <meta name="description" content="Proyecto comunitario de reciclaje de PET y Tetra Pak.">
+
+  <!-- Fuentes de Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset global */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: #F8FDF9;
+    }
+
+    /* Barra de navegación */
+    .navbar {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(248,253,249,.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 2px solid #B7E4C7;
+      box-shadow: 0 2px 24px rgba(45,106,79,.08);
+      padding: 0 40px; height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-mark {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg,#726bd6,#52a8b7);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-text {
+      font-family: "Bauhaus 93", sans-serif;
+      font-weight: 900; font-size: .9rem;
+      color: #6b90d6; line-height: 1.1;
+    }
+    .nav-links { display: flex; gap: 4px; list-style: none; }
+    .nav-links a {
+      padding: 6px 14px; font-size: .83rem;
+      font-weight: 600; color: #6d6bd6;
+      border-radius: 50px; text-decoration: none;
+      transition: all .25s;
+    }
+    .nav-links a:hover { color: #A46DE8; background: #E8F5EE; }
+    .btn-nav {
+      padding: 10px 22px; border-radius: 50px;
+      background: #382d6a; color: white;
+      font-size: .83rem; font-weight: 700;
+      border: none; cursor: pointer;
+      transition: all .25s;
+    }
+    .btn-nav:hover { background: #1b354d; transform: translateY(-2px); }
+
+    /* Tarjetas y galería */
+    .sec-que { padding: 88px 40px; }
+    .sec-titulo {
+      font-family: "Unbounded", sans-serif;
+      font-size: clamp(1.6rem,3vw,2.4rem);
+      font-weight: 900; color: #7b86e8;
+      text-align: center; margin-bottom: 48px;
+    }
+    .sec-titulo span { color: #54e3d0; }
+    .valores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      max-width: 1060px; margin: 0 auto;
+    }
+    .valor-card {
+      background: white;
+      border-radius: 16px; padding: 20px;
+      border: 1.5px solid #B7E4C7;
+      transition: all .28s cubic-bezier(.4,0,.2,1);
+      position: relative; overflow: hidden;
+    }
+    .valor-card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+    .valor-card h3 {
+      font-family: "Unbounded", sans-serif;
+      font-size: .95rem; font-weight: 700;
+      color: #9393C4; margin-bottom: 10px;
+    }
+    .valor-card p { font-size: .87rem; color: #555; line-height: 1.65; }
+  </style>
+</head>
+<body>
+
+
+<!-- Barra de navegación -->
+<nav class="navbar">
+  <a href="#inicio" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg width="22" height="22" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="80,16 144,136 16,136" fill="white" opacity=".9"/>
+        <text x="80" y="104" font-size="28" font-weight="900" fill="rgba(183,228,199,.9)" text-anchor="middle" font-family="sans-serif">TP</text>
+      </svg>
+    </div>
+    <div>
+      <div class="nav-logo-text">TETRA-PET</div>
+      <div style="font-size:.6rem;color:#7F8C8D;font-style:italic">Comunidad que Avanza</div>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="file:///D:/tetra-pet/melchorra.html">Inicio</a></li>
+    <li><a href="file:///D:/tetra-pet/hoja.html">¿Que es?</a></li>
+    <li><a href="file:///D:/tetra-pet/galeria.html">Galería</a></li>
+    <li><a href="file:///D:/tetra-pet/contacto.html">Contacto</a></li>
+  </ul>
+
+  <div>
+    <button class=""></button>
+  </div>
+</nav>
+
+<!-- Sección Galería -->
+<section class="sec-que" id="galeria">
+  <h1 class="sec-titulo"><span>¿QUÉ ES EL TETRA PAK Y PET?</span></h1>
+  
+  <!-- Bloque Tetra Pak -->
+  <div class="info-container">
+    <div class="info-img">
+      <img src="tetrapak.jpg" alt="¿Qué es el Tetra Pak?">
+    </div>
+    <div class="info-text">
+      <h3>¿Qué es reciclaje de Tetra Pak?</h3>
+      <p>
+        El Tetra Pak es un envase multicapa compuesto por cartón, plástico y aluminio, diseñado para conservar alimentos líquidos como leche, 
+        jugos y bebidas vegetales. Su principal ventaja es que mantiene los productos frescos por más tiempo sin necesidad de refrigeración inmediata.
+        Al reciclarlo, el cartón se convierte en papel y el plástico y aluminio se reutilizan en láminas, techos o mobiliario. Esto ayuda a reducir residuos, 
+        fomenta la economía circular y disminuye la huella de carbono.
+
+      </p>
+      <div class="valor-card">
+        <div class="valor-ico"></div>
+        <h3>Función en la conservación de líquidos</h3>
+        <p>*Leche: gracias al aluminio y al sellado hermético, puede mantenerse fresca por semanas o meses sin necesidad de refrigeración inmediata (en el caso de leche UHT).<p>
+<p>*Jugos: conserva el sabor, color y vitaminas al protegerlos de la luz y del aire.</p>
+<p>*Bebidas vegetales: como leche de soya, almendra o avena, que también requieren protección para evitar oxidación.</p>
+      </div>
+      <div class="valor-card">
+        <div class="valor-ico">📦</div>
+        <h3>Características principales</h3>
+<p>*Cartón: aporta rigidez y permite imprimir información.<p>
+<p>*Plástico (polietileno): evita fugas y protege contra la humedad.</p>
+<p>*Aluminio: funciona como barrera contra la luz y el oxígeno, lo que ayuda a conservar nutrientes y sabor.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bloque PET -->
+  <div class="info-container">
+    <div class="info-img">
+      <img src="70.jpg" alt="¿Qué es el PET?">
+    </div>
+    <div class="info-text">
+      <h3>¿Qué es el PET?</h3>
+      <p>
+ El PET (Polietileno Tereftalato) es un plástico transparente, ligero y resistente, ampliamente usado en botellas de agua, refrescos, 
+ jugos y aceites. Es reciclable y puede transformarse en nuevas botellas, fibras textiles, mochilas, alfombras y ropa deportiva. 
+ Reciclar PET reduce la contaminación plástica en mares y ríos, ahorra recursos naturales y genera empleos verdes, además de impulsar la moda 
+ sostenible. </p>
+      <div class="valor-card">
+        <h3>🧴 Usos en botellas</h3>
+        <p>*Agua y refrescos: es el material más común para envases de bebidas por su transparencia y resistencia.<p>
+<p>*Jugos y bebidas energéticas: mantiene la frescura y evita fugas.</p>
+<p>*Aceites y salsas líquidas: gracias a su resistencia química, el PET no se degrada con el contenido.</p>
+<p>*Botellas retornables y reciclables: se pueden volver a procesar para fabricar nuevas botellas o fibras textiles.</p>
+      </div>
+      <div class="valor-card">
+        <div class="valor-ico"></div>
+        <h3>Propiedades principales</h3>
+<p>*Ligero: facilita el transporte y reduce costos logísticos.<p>
+<p>*Transparente: permite ver el contenido, ideal para bebidas y alimentos.</p>
+<p>*Resistente: soporta golpes y presión sin romperse fácilmente.</p>
+<p>*Reciclable: puede transformarse en nuevas botellas, fibras textiles (poliéster), mochilas, alfombras y otros productos.</p>
+      </div>
+    </div>
+  </div>
+
+ <!-- Bloque Comparación -->
+<section class="sec-que" id="que-hacemos">
+  <h2 class="sec-titulo">
+    Comparación
+  </h2>
+
+  <div class="valores-grid">
+    <!-- Cuadro PET -->
+    <div class="valor-card">
+      <div class="info-img">
+        <img src="70.jpg" alt="¿Qué es el PET?">
+      </div>
+      <h3>PET (Polietileno Tereftalato)</h3>
+      <p><strong>Características:</strong> Transparente, ligero y resistente.</p>
+      <p><strong>Usos:</strong> Botellas de agua, refrescos, jugos, aceites y salsas.</p>
+      <p><strong>Producción:</strong> Se obtiene de la reacción entre ácido tereftálico y etilenglicol.</p>
+      <p><strong>Reciclaje:</strong> Se transforma en nuevas botellas, fibras textiles, mochilas, alfombras y ropa deportiva.</p>
+      <p><strong>Beneficios ambientales:</strong> Reduce la contaminación plástica en mares y ríos, ahorra recursos naturales y evita que toneladas de plástico terminen en vertederos.</p>
+      <p><strong>Impacto social:</strong> Genera empleos verdes, impulsa la moda sostenible y fomenta la responsabilidad ambiental.</p>
+    </div>
+
+    <!-- Cuadro Tetra Pak -->
+    <div class="valor-card">
+      <div class="info-img">
+        <img src="tetrapak.jpg" alt="¿Qué es el Tetra Pak?">
+      </div>
+      <h3>Tetra Pak</h3>
+      <p><strong>Composición:</strong> Cartón (70-75%), plástico (20-25%) y aluminio (5%).</p>
+      <p><strong>Usos:</strong> Envases para leche, jugos y bebidas vegetales.</p>
+      <p><strong>Conservación:</strong> Mantiene líquidos frescos por semanas sin necesidad de refrigeración inmediata (ejemplo: leche UHT).</p>
+      <p><strong>Reciclaje:</strong> El cartón se convierte en papel reciclado, mientras que el plástico y aluminio se usan en láminas, techos y mobiliario urbano.</p>
+      <p><strong>Beneficios ambientales:</strong> Reduce residuos, fomenta la economía circular y disminuye la huella de carbono.</p>
+      <p><strong>Impacto social:</strong> Promueve empleos en plantas de reciclaje y conciencia ambiental en la sociedad.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Estilos -->
+<style>
+.info-container {
+  display: flex;
+  align-items: center;
+  gap: 100px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.info-img img {
+  width: 800px;
+  height: auto;
+  border-radius: 800px;
+  border: 10px solid #B7E4C7;
+}
+
+.info-text {
+  flex: 2;
+}
+
+.info-text h3 {
+  font-family: "Unbounded", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #2390bb;
+  margin-bottom: 20px;
+}
+
+
+.info-text p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #555;
+}
+.info-container {
+  display: flex;
+  flex-direction: column;   /* Imagen arriba, texto abajo */
+  align-items: center;      /* Centra la imagen y el texto */
+  gap: 80px;
+  width: 95%;
+  max-width: 1800px;
+  margin: 80px auto;
+  padding: 80px;
+  background: linear-gradient(135deg, #ffffff, #f0f8ff);
+  border-radius: 80px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.info-img img {
+  width: 50px;
+  height: auto;
+  border-radius: 50px;
+  border: 8px solid #7b86e8;
+}
+.info-text {
+  flex: 2;
+  font-family: "Poppins", sans-serif;   /* Nueva tipografía */
+  text-align: left;
+}
+
+.info-text h3 {
+  font-family: "Montserrat", sans-serif; /* Títulos más llamativos */
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #2390bb;
+  margin-bottom: 20px;
+}
+
+.info-text p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+}
+/* Contenedor general */
+.info-container {
+  display: flex;
+  flex-direction: column;   /* Imagen arriba, texto debajo */
+  align-items: center;
+  gap: 30px;                /* más separación entre imagen y texto */
+  width: 95%;
+  max-width: 1000px;
+  margin: 80px auto;        /* más separación entre cada cuadro */
+  padding: 50px;
+  background: #ffffff;
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* Imagen */
+.info-img img {
+  width: 620px;
+  height: auto;
+  border-radius: 60px;
+  border: 10px solid #7b86e8;
+}
+
+/* Texto */
+.info-text {
+  font-family: Arial, sans-serif;
+  text-align: left;
+}
+
+/* Títulos */
+.info-text h3 {
+  font-size: 20px;   /* más grande que antes */
+  font-weight: bold;
+  color: #000000;    /* negro intenso */
+  margin-bottom: 20px;
+}
+
+/* Párrafos */
+.info-text p {
+  font-size: 14px;   /* un poco más grande que 12 */
+  line-height: 1.8;  /* más separación entre líneas */
+  color: #000000;    /* negro fuerte */
+  margin-bottom: 15px; /* separación entre párrafos */
+}
+/* Solo afecta a las imágenes dentro de la sección Comparación */
+#que-hacemos .info-img img {
+  width: 680px;   /* más pequeño que los demás */
+  height: auto;
+  border-radius: 20px;
+  border: 8px solid #7b86e8;
+  margin-bottom: 20px;
+}
+#que-hacemos .valor-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 25px;
+  margin: 25px;            /* más separación entre cuadros */
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+#que-hacemos h3 {
+  font-family: Arial, sans-serif;
+  font-size: 20px;         /* títulos más grandes */
+  font-weight: bold;
+  color: #000000;          /* negro intenso */
+  margin-bottom: 15px;
+}
+
+#que-hacemos p {
+  font-family: Arial, sans-serif;
+  font-size: 14px;         /* texto más grande */
+  line-height: 1.8;        /* más separación entre líneas */
+  color: #000000;          /* negro fuerte */
+  margin-bottom: 10px;
+}
+
+#que-hacemos .info-img img {
+  width: 160px;            /* imágenes más pequeñas solo aquí */
+  height: auto;
+  border-radius: 12px;
+  border: 4px solid #7b86e8;
+  margin-bottom: 15px;
+}
+/* Solo afecta a las imágenes dentro de la sección Comparación */
+#que-hacemos .info-img img {
+  width: 420px;   /* más grande que antes */
+  height: auto;
+  border-radius: 10px;
+  border: 5px solid #7b86e8;
+  margin-bottom: 20px;
+}
+/* ====================== MEJORAS GENERALES ====================== */
+
+body{
+  font-family: "DM Sans", sans-serif;
+  background: linear-gradient(to bottom,#f8fdf9,#eef7f2);
+  color:#2d3436;
+}
+
+/* ====================== NAVBAR ====================== */
+
+.navbar{
+  position: sticky;
+  top:0;
+  z-index:1000;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(12px);
+  border-bottom:1px solid #dcefe2;
+  padding:15px 45px;
+  box-shadow:0 5px 25px rgba(0,0,0,.05);
+}
+
+.nav-logo-mark{
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  background: linear-gradient(135deg,#6c63ff,#58c4dd);
+  box-shadow:0 8px 18px rgba(108,99,255,.2);
+}
+
+.nav-logo-text{
+  font-family:"Unbounded",sans-serif;
+  font-size:1rem;
+  color:#5465d8;
+}
+
+.nav-links a{
+  font-size:.92rem;
+  color:#5f6ac4;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  background:#eef7f2;
+  color:#1d3557;
+}
+
+/* ====================== TITULOS ====================== */
+
+.sec-titulo{
+  font-size:clamp(2rem,4vw,3.2rem);
+  margin-bottom:70px;
+  color:#5b63d3;
+  text-shadow:0 5px 15px rgba(91,99,211,.08);
+}
+
+.sec-titulo span{
+  color:#4ecdc4;
+}
+
+/* ====================== CONTENEDOR PRINCIPAL ====================== */
+
+.info-container{
+  width:95%;
+  max-width:1250px;
+  margin:70px auto;
+  padding:55px;
+  border-radius:35px;
+  background:white;
+  box-shadow:0 15px 40px rgba(0,0,0,.08);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:35px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* EFECTO DECORATIVO */
+
+.info-container::before{
+  content:"";
+  position:absolute;
+  width:250px;
+  height:250px;
+  background:rgba(78,205,196,.08);
+  border-radius:50%;
+  top:-100px;
+  right:-80px;
+}
+
+.info-container::after{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  background:rgba(108,99,255,.08);
+  border-radius:50%;
+  bottom:-80px;
+  left:-60px;
+}
+
+/* ====================== IMAGENES ====================== */
+
+.info-img{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  position:relative;
+  z-index:2;
+}
+
+.info-img img{
+  width:100%;
+  max-width:720px;
+  border-radius:28px;
+  border:6px solid #dcefe2;
+  box-shadow:0 15px 35px rgba(0,0,0,.12);
+  transition:.5s;
+}
+
+.info-img img:hover{
+  transform:scale(1.02);
+}
+
+/* ====================== TEXTO ====================== */
+
+.info-text{
+  position:relative;
+  z-index:2;
+}
+
+.info-text h3{
+  font-family:"Unbounded",sans-serif;
+  font-size:1.8rem;
+  color:#3d4db7;
+  margin-bottom:25px;
+}
+
+.info-text p{
+  font-size:1rem;
+  line-height:1.9;
+  color:#555;
+  margin-bottom:18px;
+}
+
+/* ====================== TARJETAS INTERNAS ====================== */
+
+.valor-card{
+  background:#f8fbff;
+  border:1px solid #dce8ff;
+  border-radius:22px;
+  padding:25px;
+  margin-top:25px;
+  transition:.35s;
+}
+
+.valor-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 25px rgba(0,0,0,.08);
+}
+
+.valor-card h3{
+  font-size:1.1rem;
+  color:#4a5bd4;
+  margin-bottom:15px;
+}
+
+.valor-card p{
+  font-size:.96rem;
+  margin-bottom:10px;
+}
+
+/* ====================== COMPARACIÓN ====================== */
+
+#que-hacemos{
+  padding-top:40px;
+}
+
+#que-hacemos .valores-grid{
+  gap:40px;
+}
+
+#que-hacemos .valor-card{
+  background:white;
+  border-radius:28px;
+  padding:35px;
+  box-shadow:0 12px 28px rgba(0,0,0,.08);
+  border:none;
+}
+
+#que-hacemos .valor-card:hover{
+  transform:translateY(-10px);
+}
+
+#que-hacemos .info-img{
+  margin-bottom:20px;
+}
+
+#que-hacemos .info-img img{
+  width:100%;
+  max-width:320px;
+  border-radius:20px;
+  border:5px solid #b7e4c7;
+}
+
+#que-hacemos h3{
+  font-size:1.4rem;
+  color:#3b4cca;
+  margin-bottom:20px;
+}
+
+#que-hacemos p{
+  font-size:.97rem;
+  line-height:1.8;
+  color:#555;
+}
+
+/* ====================== BOTONES ====================== */
+
+.btn-nav{
+  background:linear-gradient(135deg,#5f6ac4,#4ecdc4);
+  box-shadow:0 10px 20px rgba(95,106,196,.2);
+}
+
+.btn-nav:hover{
+  background:linear-gradient(135deg,#4653b3,#39bdb3);
+}
+
+/* ====================== RESPONSIVE ====================== */
+
+@media(max-width:900px){
+
+.info-container{
+  padding:30px;
+}
+
+.info-img img{
+  max-width:100%;
+}
+
+.sec-titulo{
+  font-size:2rem;
+}
+
+.info-text h3{
+  font-size:1.4rem;
+}
+
+}
+
+@media(max-width:768px){
+
+.navbar{
+  padding:15px 20px;
+  flex-direction:column;
+  height:auto;
+}
+
+.nav-links{
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.info-container{
+  margin:40px auto;
+  padding:25px;
+}
+
+#que-hacemos .valor-card{
+  padding:25px;
+}
+
+}
+
+

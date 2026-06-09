@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TETRA-PET — Comunidad que Avanza</title>
+  <meta name="description"
+    content="Proyecto comunitario de reciclaje de PET y Tetra Pak.">
+ 
+  <!-- Fuentes de Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?
+    family=Unbounded:wght@400;700;900&
+    family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;
+    1,9..40,300&display=swap" rel="stylesheet">
+ 
+  <style>
+    /* Reset global */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: #F8FDF9;
+    }
+    /*-------------------------------------css------------------delabarra-----------------------------*/
+.top-bar {
+    background: #3A0CA3; /* Color de fondo púrpura */
+    color: #FFD700; /* Texto dorado */
+    font-size: 1rem; /* Tamaño de letra más grande */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente más moderna */
+    text-align: center;
+    padding: 9px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.top-bar strong { 
+    color: #FF6F61; /* Color coral para resaltar */
+}
+
+.top-close {
+    position: absolute; 
+    right: 16px;
+    background: none; 
+    border: none;
+    color: rgba(255,255,255,.75); /* Más visible */
+    cursor: pointer; 
+    font-size: 1.2rem; /* Botón más grande */
+    font-family: 'Arial Black', Gadget, sans-serif; /* Fuente distinta para el botón */
+}      
+/*---------------------------------------------css de la barra de navegacion--------------------------------------------------------*/
+  .navbar {
+    position: sticky; top: 0; z-index: 200;
+    background: rgba(248,253,249,.96);
+    backdrop-filter: blur(16px);
+    border-bottom: 2px solid #B7E4C7;
+    box-shadow: 0 2px 24px rgba(45,106,79,.08);
+    padding: 0 40px; height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .nav-logo {
+    display: flex; align-items: center;
+    gap: 10px; text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg,#726bd6,#52a8b7);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-text {
+    font-family: "Bauhaus 93", sans-serif;
+    font-weight: 900; font-size: .9rem;
+    color: #6b90d6; line-height: 1.1;
+  }
+  .nav-links {
+    display: flex; gap: 4px; list-style: none;
+  }
+  .nav-links a {
+    padding: 6px 14px; font-size: .83rem;
+    font-weight: 600; color: #6d6bd6;
+    border-radius: 50px; text-decoration: none;
+    transition: all .25s;
+  }
+  .nav-links a:hover {
+    color: #A46DE8; background: #E8F5EE;
+  }
+  .btn-nav {
+    padding: 10px 22px; border-radius: 50px;
+    background: #382d6a; color: white;
+    font-size: .83rem; font-weight: 700;
+    border: none; cursor: pointer;
+    transition: all .25s;
+  }
+  .btn-nav:hover { background: #1b354d; transform: translateY(-2px); }
+/*---------------------------------------------------------animacion css-----------------------------------------------*/
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+/*--------------------------------------------------------css del hero----------------------------------------------------------*/
+  .hero {
+    background: linear-gradient(135deg,
+      #2d1b4d 0%, #2d3b6a 40%,
+      #1B4F72 80%, #16868a 100%);
+    color: white; padding: 90px 40px 80px;
+    position: relative; overflow: hidden;
+    min-height: 88vh;
+    display: flex; align-items: center;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 60px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-titulo {
+    font-family: "Unbounded", sans-serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 18px;
+    animation: fadeUp .7s .15s ease both;
+  }
+  .hero-titulo .marca { color: #F5C976; display: block; }
+  .hero-desc {
+    font-size: 1.05rem; opacity: .8;
+    max-width: 480px; font-weight: 300;
+    margin-bottom: 36px; line-height: 1.8;
+    animation: fadeUp .7s .3s ease both;
+  }
+/*---------------------------------------------css de la tarjeta----------------------------------------------------------------------------------*/
+  .sec-que { padding: 88px 40px; }
+  .sec-titulo {
+    font-family: "Cascadia Code", sans-serif;
+    font-size: clamp(1.6rem,3vw,2.4rem);
+    font-weight: 900; color: #7b86e8;
+    text-align: center; margin-bottom: 48px;
+  }
+  .sec-titulo span { color: #54e3d0; }
+  .valores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    max-width: 1060px; margin: 0 auto;
+  }
+  .valor-card {
+    background: white;
+    border-radius: 16px; padding: 30px 24px;
+    border: 1.5px solid #B7E4C7;
+    transition: all .28s cubic-bezier(.4,0,.2,1);
+    position: relative; overflow: hidden;
+  }
+  .valor-card::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg,#52b4b7,#442ec1);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .35s ease;
+  }
+  .valor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 48px rgba(45,106,79,.22);
+    border-color: #9393C4;
+  }
+  .valor-card:hover::before { transform: scaleX(1); }
+  .valor-ico {
+    width: 56px; height: 56px; background: #E8F5EE;
+    border-radius: 14px;
+    display: flex; align-items: center;
+    justify-content: center; font-size: 1.6rem;
+    margin-bottom: 18px;
+    transition: all .28s;
+  }
+  .valor-card:hover .valor-ico {
+    background: #B7E4C7; transform: scale(1.08) rotate(-3deg);
+  }
+  .valor-card h3 {
+    font-family: "Eras Demi ITC", sans-serif;
+    font-size: .88rem; font-weight: 700;
+    color: #9393C4; margin-bottom: 10px;
+  }
+  .valor-card p { font-size: .87rem; color: #C493B1; line-height: 1.65; }
+
+
+/* -------------------------------------------------css del footer------------------------------------*/
+.footer {
+       background: #0d2f1f; /* Verde oscuro elegante */
+    color: rgba(255,255,255,.85);
+    font-family: "Poppins", sans-serif;
+}
+
+.footer-bottom {
+    padding: 24px 40px;
+    display: flex; 
+    justify-content: space-between;
+    align-items: center; 
+    flex-wrap: wrap;
+    gap: 14px;
+       border-top: 1px solid rgba(255,255,255,.2);
+}
+
+.footer-bottom p {
+    font-size: .8rem;
+    color: rgba(255,255,255,.45);
+    font-family: "Roboto", sans-serif; /* Fuente legible para texto pequeño */
+}
+
+/* MODO OSCURO */
+    body.dark { background: #001a12; color: #d4f5e9 }
+    body.dark .navbar { background: #003322; border-color: #66cc99; }
+    body.dark .nav-links a { color: #a8f0d4; }
+    body.dark .valor-card, body.dark .form-nota, body.dark .contacto-form { background: #1a2f4d; /* Azul oscuro */
+border-color:  #0d1a33; color: #cce6ff; }
+    body.dark .sec-blog { background: #0a1a2b; }
+    body.dark .sec-titulo { color: #3399ff; }
+
+    /* Animaciones */
+    .oculto { opacity: 0; transform: translateY(30px); transition: 0.6s all ease-out; }
+    .visible { opacity: 1; transform: translateY(0); }
+
+
+ </style>
+</head>
+<body> 
+<!--------------------------------------------html de la barra de navegacion----------------------------------------------------->
+<nav class="navbar">
+  <a href="#inicio" class="nav-logo">
+    <div class="nav-logo-mark">
+      <!-- Logo SVG simple -->
+      <svg width="22" height="22" viewBox="0 0 160 160"
+        xmlns="http://www.w3.org/2000/svg">
+        <polygon points="80,16 144,136 16,136"
+          fill="white" opacity=".9"/>
+        <text x="80" y="104" font-size="28" font-weight="900"
+          fill="rgba(183,228,199,.9)" text-anchor="middle"
+          font-family="sans-serif">TP</text>
+      </svg>
+    </div>
+    <div>
+      <div class="nav-logo-text">TETRA-PET</div>
+      <div style="font-size:.6rem;color:#7F8C8D;font-style:italic">
+        Comunidad que Avanza</div>
+    </div>
+  </a>
+ 
+  <ul class="nav-links">
+
+  <li><a href="file:///D:/tetra-pet/hoja.html#inicio">¿Qué es?</a></li>
+  <li><a href="https://www.instagram.com">Galería</a></li>
+  <li><a href="https://www.facebook.com">Contacto</a></li>
+</ul>
+  </ul>
+ 
+  <button class="btn-nav">♻️ Participar</button>
+  <button class="btn-nav" onclick="toggleDark()">🌙</button>
+</nav>
+<!------------------------------------------------------htmml del hero----------------------------------------------------------------------->
+
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div>
+      <h1 class="hero-titulo">
+        <span class="marca">TETRA-PET</span>
+        Comunidad<br>que Avanza
+      </h1>
+      <p class="hero-desc">
+        Somos un movimiento comunitario comprometido
+        con la recoleccion y reciclaje responsable de
+        envases PET y Tetra Pak.
+      </p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;
+        margin-bottom:44px;">
+        <button style="padding:13px 28px;border-radius:50px;
+          background:#F4D03F;color:#1a3a25;font-size:.88rem;
+          font-weight:700;border:none;cursor:pointer;">
+          📍 Encuentra tu punto
+        </button>
+        <a href="#como-participar" style="padding:13px 28px;
+          border-radius:50px;color:white;
+          border:2px solid rgba(255,255,255,.35);
+          font-size:.88rem;font-weight:700;
+          text-decoration:none;">
+          Como participar →
+        </a>
+      </div>
+      <!-- Estadisticas -->
+      <div style="display:flex;gap:32px;flex-wrap:wrap;">
+        <div>
+          <span style="font-family:Unbounded,sans-serif;
+            font-size:1.6rem;font-weight:900;color:#B7E4C7;">
+            +550 kg</span>
+          <div style="font-size:.72rem;opacity:.6;
+            text-transform:uppercase;">Al mes</div>
+        </div>
+        <div>
+          <span style="font-family:Unbounded,sans-serif;
+            font-size:1.6rem;font-weight:900;color:#B7E4C7;">
+            1,100</span>
+          <div style="font-size:.72rem;opacity:.6;
+            text-transform:uppercase;">Familias</div>
+        </div>
+        <div>
+          <span style="font-family:Unbounded,sans-serif;
+            font-size:1.6rem;font-weight:900;color:#B7E4C7;">
+            3</span>
+          <div style="font-size:.72rem;opacity:.6;
+            text-transform:uppercase;">Puntos activos</div>
+        </div>
+      </div>
+    </div>
+    <!-- Logo animado derecha -->
+    <div style="background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:20px;padding:36px;text-align:center;">
+      <div style="font-size:6rem;
+        animation:float 5s ease-in-out infinite;">♻️</div>
+      <h3 style="font-family:Unbounded,sans-serif;
+        font-size:1.3rem;font-weight:900;color:white;
+        margin-top:16px;">TETRA-PET</h3>
+      <p style="font-size:.8rem;opacity:.55;
+        margin-top:4px;font-style:italic;">
+        Comunidad que Avanza</p>
+    </div>
+  </div>
+</section>
+  
